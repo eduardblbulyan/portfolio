@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edward Blbulyan — DevOps &amp; Cloud Engineer</title>
+  <meta name="description" content="Edward Blbulyan — DevOps & Cloud / Systems Engineer in Yerevan. Infrastructure, Kubernetes, CI/CD, observability and automation.">
+  <meta property="og:title" content="Edward Blbulyan — DevOps & Cloud Engineer">
+  <meta property="og:description" content="Infrastructure, Kubernetes, CI/CD, observability and automation.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top"><span class="prompt">~$</span> edward<span class="blink">_</span></a>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="status"><span class="dot"></span> Open to DevOps / Cloud opportunities</p>
+        <h1>Edward Blbulyan</h1>
+        <h2>DevOps &amp; Cloud Engineer</h2>
+        <p class="lead">I design, deploy and keep production infrastructure running: servers, networks, Kubernetes and CI/CD pipelines, with the monitoring to match. Before infrastructure I built backend systems in Python, so I know both sides of a deploy.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn" href="/assets/CV_Eduard_Blbulyan.pdf" download>Download CV</a>
+        </div>
+        <p class="hint">Tip: try <code>curl <span class="domain">this-site</span></code> in your terminal.</p>
+      </div>
+
+      <div class="terminal" aria-label="Interactive terminal">
+        <div class="term-bar"><span></span><span></span><span></span><em>edward@cloud: ~</em></div>
+        <div class="term-body" id="term">
+          <div id="term-out"></div>
+          <form id="term-form" autocomplete="off">
+            <label for="term-input" class="prompt">edward@cloud:~$</label>
+            <input id="term-input" spellcheck="false" aria-label="Terminal command" placeholder="type 'help'">
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h3 class="section-title"><span>01.</span> about</h3>
+      <div class="about-grid">
+        <div>
+          <p>I'm a Systems Engineer at <strong>Synergy International Systems</strong> in Yerevan. I run enterprise infrastructure across client-hosted and on-premises environments: deployments, monitoring, incident response, migrations and upgrades.</p>
+          <p>I'm also co-founder and CTO of <strong>Icarus Tech</strong>, where I lead technical direction, DevOps and deployment pipelines, and our in-house CAD viewer/editor.</p>
+          <p>My background is backend development with Python (Django, FastAPI), so I approach infrastructure as a developer would: automate it, version it, and measure it.</p>
+        </div>
+        <ul class="facts">
+          <li><span>location</span> Yerevan, Armenia</li>
+          <li><span>role</span> Systems / DevOps Engineer</li>
+          <li><span>focus</span> K8s · CI/CD · IaC · Observability</li>
+          <li><span>languages</span> English · Russian · Armenian</li>
+          <li><span>education</span> B.Sc. IT, NPUA (2027)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h3 class="section-title"><span>02.</span> experience</h3>
+      <ol class="timeline">
+        <li>
+          <div class="when">Oct 2026 — now</div>
+          <div class="what">
+            <h4>Co-Founder &amp; CTO · <a href="https://icarusteam.space" target="_blank" rel="noopener">Icarus Tech</a></h4>
+            <p>Lead the technical direction of a digital services company covering web, mobile, UI/UX, QA and support. I personally own backend development, DevOps, deployment pipelines and operations across the full product lifecycle, and I lead development of a proprietary CAD viewer and editor.</p>
+            <div class="tags"><span>DevOps</span><span>CI/CD</span><span>Backend</span><span>Leadership</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when">Nov 2025 — now</div>
+          <div class="what">
+            <h4>Systems Engineer · Synergy International Systems</h4>
+            <p>Design, deploy and maintain enterprise infrastructure (servers, networking and cloud) with a focus on high availability. On-call incident response for client-hosted and on-prem production. Deployed Synergy PHM, Indicata, eCase and Auxilium together with their infrastructure on client servers. Handle data migrations, upgrades, service provisioning and end-to-end deployment pipelines.</p>
+            <div class="tags"><span>Linux</span><span>Networking</span><span>Monitoring</span><span>Incident response</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when">Feb 2024 — Jul 2025</div>
+          <div class="what">
+            <h4>Backend Developer · Huddle Systems <small>(remote)</small></h4>
+            <p>Built and maintained scalable backend services and REST APIs with Python (Django, FastAPI). Owned database design and optimization, authentication and authorization, testing and code review, and contributed end-to-end to the Huddle mobile app.</p>
+            <div class="tags"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span></div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h3 class="section-title"><span>03.</span> skills</h3>
+      <div class="skills">
+        <div class="skill-card"><h4>Cloud &amp; IaC</h4><p>AWS · Ansible · Puppet · Vault · XaaS · Infrastructure as Code</p></div>
+        <div class="skill-card"><h4>Containers &amp; GitOps</h4><p>Kubernetes · Helm · ArgoCD · GitOps</p></div>
+        <div class="skill-card"><h4>CI/CD</h4><p>Jenkins · GitHub Actions · Git</p></div>
+        <div class="skill-card"><h4>Observability</h4><p>Prometheus · Grafana · ELK Stack</p></div>
+        <div class="skill-card"><h4>Virtualization</h4><p>Proxmox · VMware vSphere · Vagrant · VirtualBox</p></div>
+        <div class="skill-card"><h4>Systems &amp; Network</h4><p>Linux · Bash · Nginx · Active Directory · Wireshark · Cisco PT · Burp Suite</p></div>
+        <div class="skill-card"><h4>Backend &amp; Data</h4><p>Python (Django, FastAPI) · SQL · PostgreSQL · Redis · RabbitMQ · C++</p></div>
+        <div class="skill-card"><h4>Also</h4><p>AI agents · Project management · Incident management · Cross-team collaboration</p></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h3 class="section-title"><span>04.</span> projects</h3>
+      <div class="projects">
+        <article class="project">
+          <h4>CAD Viewer &amp; Editor</h4>
+          <p>Proprietary CAD viewer and editor at Icarus Tech. I lead the cross-functional team, the architecture, and the delivery pipeline from build to production.</p>
+          <div class="tags"><span>Architecture</span><span>CI/CD</span><span>Team lead</span></div>
+          <a href="https://icarusteam.space" target="_blank" rel="noopener">icarusteam.space ↗</a>
+        </article>
+        <article class="project">
+          <h4>Enterprise product rollouts</h4>
+          <p>Rolled out Synergy PHM, Indicata, eCase and Auxilium on client infrastructure, from server and network preparation through deployment, data migration and production monitoring.</p>
+          <div class="tags"><span>On-prem</span><span>Migrations</span><span>HA</span></div>
+        </article>
+        <article class="project">
+          <h4>Huddle mobile backend</h4>
+          <p>Backend services and REST APIs for the Huddle mobile app, covering auth, data modelling and performance tuning on PostgreSQL.</p>
+          <div class="tags"><span>FastAPI</span><span>Django</span><span>PostgreSQL</span></div>
+        </article>
+        <article class="project">
+          <h4>This website</h4>
+          <p>A static site on Cloudflare Pages with DNS on Cloudflare, git-push deploys, and an edge function that serves a plain-text card to <code>curl</code>.</p>
+          <div class="tags"><span>Cloudflare</span><span>Edge</span><span>CI/CD</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h3 class="section-title"><span>05.</span> contact</h3>
+      <p class="contact-lead">Have infrastructure that needs building, automating or rescuing? Email me.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:eduardblbulyan@gmail.com">eduardblbulyan@gmail.com</a>
+        <!-- TODO: add real profile URLs -->
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener" data-todo>LinkedIn</a>
+        <a class="btn" href="https://github.com/eduardblbulyan" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="/assets/CV_Eduard_Blbulyan.pdf" download>CV (PDF)</a>
+        <a class="btn" href="/edward.vcf" download>Save contact (vCard)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Edward Blbulyan</span>
+    <span class="uptime"><span class="dot"></span> all systems operational · served from the edge by Cloudflare</span>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
