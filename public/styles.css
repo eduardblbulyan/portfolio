@@ -91,7 +91,7 @@ h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.0
 .term-body { padding: 1rem 1.1rem; height: 340px; overflow-y: auto; cursor: text; }
 #term-out div { white-space: pre-wrap; word-break: break-word; }
 .t-cmd { color: var(--text); }
-.t-cmd::before { content: "edward@cloud:~$ "; color: var(--accent); }
+.t-cmd::before { content: "eduard@cloud:~$ "; color: var(--accent); }
 .t-out { color: var(--muted); }
 .t-key { color: var(--accent-2); }
 .t-err { color: #ff7b72; }
@@ -159,3 +159,4 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,4 +1,4 @@
-# Edward Blbulyan — portfolio
+# Eduard Blbulyan — portfolio
 
 Static site + one Cloudflare Pages Function. No build step.
 
@@ -7,9 +7,11 @@ public/                 site root (served as-is)
   index.html            the page
   styles.css, script.js styling + interactive terminal
   assets/CV_*.pdf       downloadable CV
-  edward.vcf            "save contact" vCard
+  eduard.vcf            "save contact" vCard
   404.html, _headers    Cloudflare Pages extras
 functions/_middleware.js  `curl <domain>` → plain-text business card
+tests/                  node:test tests for the curl card
+.github/workflows/ci.yml  CI: lint, tests, link check, Lighthouse
 ```
 
 ## Preview locally
@@ -19,6 +21,16 @@ npx wrangler pages dev public      # full preview incl. the curl card (http://lo
 cd public && python3 -m http.server 8000
 ```
 Test the card: `curl localhost:8788`
+
+## Checks
+```bash
+npm install
+npm run check        # HTML validation + JS syntax + tests
+```
+CI (GitHub Actions) runs on every push and PR:
+- **Lint & test**: html-validate, `node --check`, curl-card tests
+- **Link check**: lychee, internal links/anchors/assets (offline, no flaky external calls)
+- **Lighthouse**: performance, accessibility, best practices, SEO must each be ≥ 90
 
 ## Deploy (Cloudflare Pages)
 1. **DNS → Cloudflare**: add the domain in Cloudflare (Add a site → Free plan), then in

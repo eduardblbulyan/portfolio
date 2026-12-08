@@ -24,7 +24,7 @@ const COMMANDS = {
     "  <k>clear</k>       clear the screen",
   ],
   whoami: () => [
-    "Edward Blbulyan — DevOps & Cloud Engineer, Yerevan",
+    "Eduard Blbulyan — DevOps & Cloud Engineer, Yerevan",
     "Systems Engineer @ Synergy International Systems",
     "Co-Founder & CTO @ Icarus Tech",
   ],
@@ -51,6 +51,8 @@ const COMMANDS = {
   ],
   contact: () => [
     "email: <a href='mailto:eduardblbulyan@gmail.com'>eduardblbulyan@gmail.com</a>",
+    "linkedin: <a href='https://www.linkedin.com/in/edward-blbulyan-a700492a0/' target='_blank' rel='noopener'>edward-blbulyan</a>",
+    "github: <a href='https://github.com/eduardblbulyan' target='_blank' rel='noopener'>eduardblbulyan</a>",
     "→ or jump to <a href='#contact'>#contact</a>",
   ],
   cv: () => {
@@ -62,7 +64,7 @@ const COMMANDS = {
   },
   ls: () => ["about  experience  skills  projects  contact  CV_Eduard_Blbulyan.pdf"],
   sudo: () => ["<e>nice try. this incident will be reported.</e>"],
-  pwd: () => ["/home/edward"],
+  pwd: () => ["/home/eduard"],
   date: () => [new Date().toString()],
   uptime: () => ["up and running, 99.99% SLO 😉"],
 };

@@ -17,7 +17,7 @@ function card(host) {
   return [
     "",
     line("┌", "┐"),
-    row(null, "Edward Blbulyan", B),
+    row(null, "Eduard Blbulyan", B),
     row(null, "DevOps & Cloud Engineer · Yerevan, Armenia", C),
     line("├", "┤"),
     row("now", "Systems Engineer @ Synergy International Systems"),
@@ -26,6 +26,8 @@ function card(host) {
     row("", "Jenkins · Prometheus · Grafana · ELK · Linux"),
     line("├", "┤"),
     row("email", "eduardblbulyan@gmail.com"),
+    row("linkedin", "linkedin.com/in/edward-blbulyan-a700492a0"),
+    row("github", "github.com/eduardblbulyan"),
     row("web", `https://${host}`),
     line("└", "┘"),
     "",
