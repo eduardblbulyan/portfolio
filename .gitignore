@@ -2,3 +2,5 @@ node_modules/
 .wrangler/
 .lighthouseci/
 .DS_Store
+C:*
+lighthouse.*/
