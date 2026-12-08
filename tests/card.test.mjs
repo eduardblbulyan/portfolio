@@ -34,3 +34,12 @@ test("card box lines all have the same visible width", async () => {
   const widths = new Set(text.split("\n").filter((l) => /[│┌├└]/.test(l)).map((l) => [...l].length));
   assert.equal(widths.size, 1, `uneven box lines: ${[...widths]}`);
 });
+
+test("www redirects to the apex domain, keeping path and query", async () => {
+  const res = await onRequest({
+    request: new Request("https://www.edwardops.com/assets/x.pdf?a=1"),
+    next: async () => new Response("<html>"),
+  });
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://edwardops.com/assets/x.pdf?a=1");
+});

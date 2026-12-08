@@ -40,6 +40,12 @@ function card(host) {
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
+
+  // www.edwardops.com -> edwardops.com (single canonical host)
+  if (url.hostname.startsWith("www.")) {
+    url.hostname = url.hostname.slice(4);
+    return Response.redirect(url.toString(), 301);
+  }
   const ua = (request.headers.get("user-agent") || "").toLowerCase();
   const isCli = /^(curl|wget|httpie|xh)\//.test(ua);
 

@@ -1,10 +1,5 @@
-// Footer year + domain hint
+// Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
-document.querySelectorAll(".domain").forEach((el) => {
-  if (location.hostname && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-    el.textContent = location.hostname;
-  }
-});
 
 // Interactive terminal
 const out = document.getElementById("term-out");

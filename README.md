@@ -1,5 +1,7 @@
 # Eduard Blbulyan — portfolio
 
+Live at **https://edwardops.com** (`curl edwardops.com` for the terminal card).
+
 Static site + one Cloudflare Pages Function. No build step.
 
 ```
@@ -40,7 +42,7 @@ CI (GitHub Actions) runs on every push and PR:
 3. **Create the Pages project**: Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git →
    pick the repo. Framework preset: *None*, build command: *(empty)*, output directory: `public`.
    (`functions/` is picked up automatically.)
-4. **Custom domain**: Pages project → Custom domains → add `yourdomain.com` and `www.yourdomain.com`.
+4. **Custom domain**: Pages project → Custom domains → add `edwardops.com` and `www.edwardops.com`.
    Cloudflare creates the DNS records and HTTPS certificate itself.
 5. Optional: Pages project → Metrics → enable **Web Analytics**.
 
