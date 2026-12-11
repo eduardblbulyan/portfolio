@@ -2,6 +2,8 @@ BEGIN:VCARD
 VERSION:3.0
 N:Blbulyan;Eduard;;;
 FN:Eduard Blbulyan
+URL:https://edwardops.com
+X-SOCIALPROFILE;TYPE=telegram:https://t.me/edblbulyan
 TITLE:DevOps & Cloud Engineer
 EMAIL;TYPE=INTERNET:eduardblbulyan@gmail.com
 ADR;TYPE=WORK:;;;Yerevan;;;Armenia

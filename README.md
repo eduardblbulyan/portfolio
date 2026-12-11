@@ -5,24 +5,27 @@ Live at **https://edwardops.com** (`curl edwardops.com` for the terminal card).
 Static site + one Cloudflare Pages Function. No build step.
 
 ```
-public/                 site root (served as-is)
-  index.html            the page
-  styles.css, script.js styling + interactive terminal
-  assets/CV_*.pdf       downloadable CV
-  eduard.vcf            "save contact" vCard
-  404.html, _headers    Cloudflare Pages extras
-functions/_middleware.js  `curl <domain>` → plain-text business card
-tests/                  node:test tests for the curl card
+public/                   static site (served as-is)
+  index.html, styles.css  page + styles
+  script.js               interactive terminal in the hero
+  bg.js                   animated isometric-grid background
+  icons.svg, fonts/       icon sprite (Simple Icons, CC0) + self-hosted Inter / JetBrains Mono
+  assets/CV_*.pdf         downloadable CV
+src/edge.js               curl card + www -> apex redirect (shared logic)
+src/worker.js             Cloudflare Workers entry (runs before static assets)
+functions/_middleware.js  same logic for Cloudflare Pages, if ever used
+wrangler.jsonc            Workers config: assets from ./public, src/worker.js first
+tests/                    node:test tests for the edge logic
 .github/workflows/ci.yml  CI: lint, tests, link check, Lighthouse
 ```
 
 ## Preview locally
 ```bash
-npx wrangler pages dev public      # full preview incl. the curl card (http://localhost:8788)
+npx wrangler dev                    # full preview incl. the curl card (http://localhost:8787)
 # or just the static page:
 cd public && python3 -m http.server 8000
 ```
-Test the card: `curl localhost:8788`
+Test the card: `curl localhost:8787`
 
 ## Checks
 ```bash
@@ -55,3 +58,8 @@ CLI alternative (no GitHub): `npx wrangler pages deploy public --project-name=po
 - Terminal commands: `COMMANDS` in `public/script.js`
 - curl card: `functions/_middleware.js`
 - New CV: replace `public/assets/CV_Eduard_Blbulyan.pdf` (keep the filename or update links)
+
+## Hosting note
+The live site runs as a **Cloudflare Worker with static assets** (connected to this repo via
+Workers Builds), not Pages. `wrangler.jsonc` must keep `"name"` equal to the Worker's name in the
+dashboard. Every push to `main` builds and deploys.

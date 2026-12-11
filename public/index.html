@@ -4,24 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eduard Blbulyan — DevOps &amp; Cloud Engineer</title>
-  <meta name="description" content="Eduard Blbulyan — DevOps & Cloud / Systems Engineer in Yerevan. Infrastructure, Kubernetes, CI/CD, observability and automation.">
+  <meta name="description" content="Eduard Blbulyan — DevOps & Cloud Engineer in Yerevan. Infrastructure setup, CI/CD & GitOps, Kubernetes, monitoring and support.">
   <meta property="og:title" content="Eduard Blbulyan — DevOps & Cloud Engineer">
-  <meta property="og:description" content="Infrastructure, Kubernetes, CI/CD, observability and automation.">
+  <meta property="og:description" content="Infrastructure setup, CI/CD & GitOps, Kubernetes, monitoring and support.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://edwardops.com/">
   <link rel="canonical" href="https://edwardops.com/">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#060607">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <canvas id="bg" aria-hidden="true"></canvas>
   <header class="nav">
-    <a class="logo" href="#top"><span class="prompt">~$</span> eduard<span class="blink">_</span></a>
-    <nav>
+    <a class="logo" href="#top"><span class="g">~$</span> eduard<span class="blink">_</span></a>
+    <nav aria-label="Sections">
       <a href="#about">about</a>
+      <a href="#services">services</a>
       <a href="#experience">experience</a>
-      <a href="#skills">skills</a>
-      <a href="#projects">projects</a>
+      <a href="#stack">stack</a>
       <a href="#contact">contact</a>
     </nav>
   </header>
@@ -30,142 +32,179 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <p class="status"><span class="dot"></span> Open to DevOps / Cloud opportunities</p>
+        <p class="status">Yerevan, Armenia · available for projects</p>
         <h1>Eduard Blbulyan</h1>
-        <h2>DevOps &amp; Cloud Engineer</h2>
-        <p class="lead">I design, deploy and keep production infrastructure running: servers, networks, Kubernetes and CI/CD pipelines, with the monitoring to match. Before infrastructure I built backend systems in Python, so I know both sides of a deploy.</p>
+        <p class="role">DevOps &amp; Cloud Engineer</p>
+        <p class="lead">I build and run infrastructure, in the cloud and on-prem: Linux, networks, Kubernetes, CI/CD and monitoring. Before that I wrote backend services in Python, so I know both sides of a deploy.</p>
         <div class="cta">
-          <a class="btn primary" href="#contact">Get in touch</a>
-          <a class="btn" href="/assets/CV_Eduard_Blbulyan.pdf" download>Download CV</a>
+          <a class="btn-chrome" href="mailto:eduardblbulyan@gmail.com"><svg aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg>Email me</a>
+          <a class="btn-line" href="/assets/CV_Eduard_Blbulyan.pdf" download>Download CV</a>
+          <a class="icon-btn" href="https://t.me/edblbulyan" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="/icons.svg#i-telegram"></use></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/edward-blbulyan-a700492a0/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="/icons.svg#i-linkedin"></use></svg></a>
+          <a class="icon-btn" href="https://github.com/eduardblbulyan" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="/icons.svg#i-github"></use></svg></a>
         </div>
-        <p class="hint">Tip: try <code>curl edwardops.com</code> in your terminal.</p>
+        <p class="hint">Type <code>help</code> in the terminal, or run <code>curl edwardops.com</code> in yours.</p>
       </div>
 
       <aside class="terminal" aria-label="Interactive terminal">
-        <div class="term-bar"><span></span><span></span><span></span><em>eduard@cloud: ~</em></div>
+        <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><em>eduard@edwardops: ~</em><span></span></div>
         <div class="term-body" id="term">
-          <div id="term-out"></div>
+          <div id="term-out" aria-live="polite"></div>
           <form id="term-form" autocomplete="off">
-            <label for="term-input" class="prompt">eduard@cloud:~$</label>
-            <input id="term-input" type="text" spellcheck="false" aria-label="Terminal command" placeholder="type 'help'">
-            <button type="submit" class="sr-only">Run</button>
+            <label for="term-input" class="ps1"><span class="g">eduard@edwardops</span>:<span class="b">~</span>$</label>
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type 'help'">
+            <button type="submit" class="sr">Run</button>
           </form>
         </div>
       </aside>
     </section>
 
     <!-- ABOUT -->
-    <section id="about">
-      <h3 class="section-title"><span>01.</span> about</h3>
+    <section id="about" class="sec">
+      <div class="sec-head">
+        <p class="kicker">About</p>
+        <h2>Infrastructure that stays up</h2>
+      </div>
       <div class="about-grid">
-        <div>
-          <p>I'm a Systems Engineer at <strong>Synergy International Systems</strong> in Yerevan. I run enterprise infrastructure across client-hosted and on-premises environments: deployments, monitoring, incident response, migrations and upgrades.</p>
-          <p>I'm also co-founder and CTO of <strong>Icarus Tech</strong>, where I lead technical direction, DevOps and deployment pipelines, and our in-house CAD viewer/editor.</p>
-          <p>My background is backend development with Python (Django, FastAPI), so I approach infrastructure as a developer would: automate it, version it, and measure it.</p>
+        <div class="card about-text">
+          <p>I'm a Systems Engineer at <b>Synergy International Systems</b> and co-founder &amp; CTO of <b>Icarus Tech</b>. I design, deploy and operate infrastructure across client-hosted and on-premises environments, and I'm on call when it breaks.</p>
+          <p>My background is backend development in Python (Django, FastAPI), so I work comfortably with developers: automate it, version it, monitor it.</p>
         </div>
-        <ul class="facts">
-          <li><span>location</span> Yerevan, Armenia</li>
-          <li><span>role</span> Systems / DevOps Engineer</li>
-          <li><span>focus</span> K8s · CI/CD · IaC · Observability</li>
-          <li><span>languages</span> English · Russian · Armenian</li>
-          <li><span>education</span> B.Sc. IT, NPUA (2027)</li>
+        <ul class="card facts">
+          <li><span>Based in</span>Yerevan, Armenia</li>
+          <li><span>Now</span>Synergy · Icarus Tech</li>
+          <li><span>Focus</span>Kubernetes, CI/CD, hybrid infra</li>
+          <li><span>Languages</span>Armenian, Russian, English</li>
         </ul>
       </div>
     </section>
 
+    <!-- SERVICES -->
+    <section id="services" class="sec">
+      <div class="sec-head">
+        <p class="kicker">Services</p>
+        <h2>What I can do for you</h2>
+      </div>
+      <div class="grid-4">
+        <article class="card service">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 5h16v5H4zM4 14h16v5H4zM7.5 7.5h.01M7.5 16.5h.01"/></svg></span>
+          <h3>Infrastructure setup</h3>
+          <p>Servers, networks and virtualisation (Proxmox, vSphere), in the cloud or on-prem.</p>
+        </article>
+        <article class="card service">
+          <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h4l2-5 2 10 2-5h4"/></svg></span>
+          <h3>CI/CD &amp; GitOps</h3>
+          <p>Pipelines with Jenkins or GitHub Actions, and deploys with ArgoCD.</p>
+        </article>
+        <article class="card service">
+          <span class="svc-ico" aria-hidden="true"><svg><use href="/icons.svg#i-kubernetes"></use></svg></span>
+          <h3>Kubernetes</h3>
+          <p>Cluster setup, Helm charts, and moving existing apps into containers.</p>
+        </article>
+        <article class="card service">
+          <span class="svc-ico" aria-hidden="true"><svg><use href="/icons.svg#i-grafana"></use></svg></span>
+          <h3>Monitoring &amp; support</h3>
+          <p>Prometheus, Grafana and ELK, plus incident response and maintenance.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- EXPERIENCE -->
-    <section id="experience">
-      <h3 class="section-title"><span>02.</span> experience</h3>
-      <ol class="timeline">
-        <li>
-          <div class="when">Oct 2026 — now</div>
-          <div class="what">
-            <h4>Co-Founder &amp; CTO · <a href="https://icarusteam.space" target="_blank" rel="noopener">Icarus Tech</a></h4>
-            <p>Lead the technical direction of a digital services company covering web, mobile, UI/UX, QA and support. I personally own backend development, DevOps, deployment pipelines and operations across the full product lifecycle, and I lead development of a proprietary CAD viewer and editor.</p>
-            <div class="tags"><span>DevOps</span><span>CI/CD</span><span>Backend</span><span>Leadership</span></div>
+    <section id="experience" class="sec">
+      <div class="sec-head">
+        <p class="kicker">Experience</p>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="stack-list">
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Co-Founder &amp; CTO</h3><p class="org"><a href="https://icarusteam.space" target="_blank" rel="noopener">Icarus Tech ↗</a> · Yerevan, hybrid</p></div>
+            <span class="period">Oct 2026 — now</span>
           </div>
-        </li>
-        <li>
-          <div class="when">Nov 2025 — now</div>
-          <div class="what">
-            <h4>Systems Engineer · Synergy International Systems</h4>
-            <p>Design, deploy and maintain enterprise infrastructure (servers, networking and cloud) with a focus on high availability. On-call incident response for client-hosted and on-prem production. Deployed Synergy PHM, Indicata, eCase and Auxilium together with their infrastructure on client servers. Handle data migrations, upgrades, service provisioning and end-to-end deployment pipelines.</p>
-            <div class="tags"><span>Linux</span><span>Networking</span><span>Monitoring</span><span>Incident response</span></div>
+          <ul class="bullets">
+            <li>Lead the technical direction of a digital services company: web, mobile, UI/UX, QA and support.</li>
+            <li>Own backend development, DevOps, deployment pipelines and day-to-day operations.</li>
+            <li>Lead development of the company's in-house CAD viewer and editor.</li>
+          </ul>
+          <p class="tags"><span>Backend</span><span>CI/CD</span><span>Operations</span><span>Team lead</span></p>
+        </article>
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Systems Engineer</h3><p class="org">Synergy International Systems · Yerevan</p></div>
+            <span class="period">Nov 2025 — now</span>
           </div>
-        </li>
-        <li>
-          <div class="when">Feb 2024 — Jul 2025</div>
-          <div class="what">
-            <h4>Backend Developer · Huddle Systems <small>(remote)</small></h4>
-            <p>Built and maintained scalable backend services and REST APIs with Python (Django, FastAPI). Owned database design and optimization, authentication and authorization, testing and code review, and contributed end-to-end to the Huddle mobile app.</p>
-            <div class="tags"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span></div>
+          <ul class="bullets">
+            <li>Design, deploy and maintain servers, networks and cloud environments with high availability.</li>
+            <li>Respond to alerts and incidents for client-hosted and on-premises production systems.</li>
+            <li>Deploy Synergy PHM, Indicata, eCase and Auxilium together with their infrastructure on client servers.</li>
+            <li>Handle data migrations, upgrades, service provisioning and end-to-end deployment pipelines.</li>
+          </ul>
+          <p class="tags"><span>Linux</span><span>Networking</span><span>Monitoring</span><span>Incident response</span></p>
+        </article>
+        <article class="card job">
+          <div class="job-top">
+            <div><h3>Backend Developer</h3><p class="org">Huddle Systems · remote</p></div>
+            <span class="period">Feb 2024 — Jul 2025</span>
           </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <h3 class="section-title"><span>03.</span> skills</h3>
-      <div class="skills">
-        <div class="skill-card"><h4>Cloud &amp; IaC</h4><p>AWS · Ansible · Puppet · Vault · XaaS · Infrastructure as Code</p></div>
-        <div class="skill-card"><h4>Containers &amp; GitOps</h4><p>Kubernetes · Helm · ArgoCD · GitOps</p></div>
-        <div class="skill-card"><h4>CI/CD</h4><p>Jenkins · GitHub Actions · Git</p></div>
-        <div class="skill-card"><h4>Observability</h4><p>Prometheus · Grafana · ELK Stack</p></div>
-        <div class="skill-card"><h4>Virtualization</h4><p>Proxmox · VMware vSphere · Vagrant · VirtualBox</p></div>
-        <div class="skill-card"><h4>Systems &amp; Network</h4><p>Linux · Bash · Nginx · Active Directory · Wireshark · Cisco PT · Burp Suite</p></div>
-        <div class="skill-card"><h4>Backend &amp; Data</h4><p>Python (Django, FastAPI) · SQL · PostgreSQL · Redis · RabbitMQ · C++</p></div>
-        <div class="skill-card"><h4>Also</h4><p>AI agents · Project management · Incident management · Cross-team collaboration</p></div>
+          <ul class="bullets">
+            <li>Built REST APIs and backend services in Python (Django, FastAPI) for the Huddle mobile app.</li>
+            <li>Database design and optimisation, authentication and authorisation, tests and code review.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span></p>
+        </article>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <h3 class="section-title"><span>04.</span> projects</h3>
-      <div class="projects">
-        <article class="project">
-          <h4>CAD Viewer &amp; Editor</h4>
-          <p>Proprietary CAD viewer and editor at Icarus Tech. I lead the cross-functional team, the architecture, and the delivery pipeline from build to production.</p>
-          <div class="tags"><span>Architecture</span><span>CI/CD</span><span>Team lead</span></div>
-          <a href="https://icarusteam.space" target="_blank" rel="noopener">icarusteam.space ↗</a>
-        </article>
-        <article class="project">
-          <h4>Enterprise product rollouts</h4>
-          <p>Rolled out Synergy PHM, Indicata, eCase and Auxilium on client infrastructure, from server and network preparation through deployment, data migration and production monitoring.</p>
-          <div class="tags"><span>On-prem</span><span>Migrations</span><span>HA</span></div>
-        </article>
-        <article class="project">
-          <h4>Huddle mobile backend</h4>
-          <p>Backend services and REST APIs for the Huddle mobile app, covering auth, data modelling and performance tuning on PostgreSQL.</p>
-          <div class="tags"><span>FastAPI</span><span>Django</span><span>PostgreSQL</span></div>
-        </article>
-        <article class="project">
-          <h4>This website</h4>
-          <p>A static site on Cloudflare Pages with DNS on Cloudflare, git-push deploys, and an edge function that serves a plain-text card to <code>curl</code>.</p>
-          <div class="tags"><span>Cloudflare</span><span>Edge</span><span>CI/CD</span></div>
-        </article>
+    <!-- STACK -->
+    <section id="stack" class="sec">
+      <div class="sec-head">
+        <p class="kicker">Stack</p>
+        <h2>Tools I use</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card cat"><h3>Containers &amp; GitOps</h3><p class="tags"><span>Kubernetes</span><span>Helm</span><span>ArgoCD</span></p></div>
+        <div class="card cat"><h3>CI/CD</h3><p class="tags"><span>Jenkins</span><span>GitHub Actions</span><span>Git</span></p></div>
+        <div class="card cat"><h3>Config &amp; IaC</h3><p class="tags"><span>Ansible</span><span>Puppet</span><span>Vault</span></p></div>
+        <div class="card cat"><h3>Observability</h3><p class="tags"><span>Prometheus</span><span>Grafana</span><span>ELK</span></p></div>
+        <div class="card cat"><h3>Cloud &amp; virtualisation</h3><p class="tags"><span>AWS</span><span>Proxmox</span><span>vSphere</span><span>Vagrant</span><span>VirtualBox</span></p></div>
+        <div class="card cat"><h3>Systems &amp; network</h3><p class="tags"><span>Linux</span><span>Bash</span><span>Nginx</span><span>Active Directory</span><span>Wireshark</span><span>Cisco PT</span></p></div>
+        <div class="card cat"><h3>Backend &amp; data</h3><p class="tags"><span>Python</span><span>Django</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>C++</span></p></div>
+        <div class="card cat"><h3>Security</h3><p class="tags"><span>Vault</span><span>Burp Suite</span><span>Wireshark</span></p></div>
       </div>
     </section>
+
+
 
     <!-- CONTACT -->
-    <section id="contact">
-      <h3 class="section-title"><span>05.</span> contact</h3>
-      <p class="contact-lead">Have infrastructure that needs building, automating or rescuing? Email me.</p>
-      <div class="contact-links">
-        <a class="btn primary" href="mailto:eduardblbulyan@gmail.com">eduardblbulyan@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/edward-blbulyan-a700492a0/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/eduardblbulyan" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="/assets/CV_Eduard_Blbulyan.pdf" download>CV (PDF)</a>
-        <a class="btn" href="/eduard.vcf" download>Save contact (vCard)</a>
+    <section id="contact" class="sec">
+      <div class="card contact-card">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Have infrastructure to build or fix?</h2>
+          <p class="muted">Email or Telegram is the fastest way to reach me. I usually reply within a day.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-chrome" href="mailto:eduardblbulyan@gmail.com"><svg aria-hidden="true"><use href="/icons.svg#i-mail"></use></svg>eduardblbulyan@gmail.com</a>
+          <div class="row">
+            <a class="btn-line" href="https://t.me/edblbulyan" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/icons.svg#i-telegram"></use></svg>Telegram</a>
+            <a class="btn-line" href="https://www.linkedin.com/in/edward-blbulyan-a700492a0/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/icons.svg#i-linkedin"></use></svg>LinkedIn</a>
+            <a class="btn-line" href="https://github.com/eduardblbulyan" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/icons.svg#i-github"></use></svg>GitHub</a>
+          </div>
+          <div class="row">
+            <a class="btn-line" href="/assets/CV_Eduard_Blbulyan.pdf" download><svg aria-hidden="true"><use href="/icons.svg#i-file"></use></svg>Download CV</a>
+            <a class="btn-line" href="/eduard.vcf" download>Save contact</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>© <span id="year"></span> Eduard Blbulyan</span>
-    <span class="uptime"><span class="dot"></span> all systems operational · served from the edge by Cloudflare</span>
+  <footer class="foot">
+    <span>© <span id="year">2026</span> Eduard Blbulyan</span>
+    <span>served from the edge by Cloudflare · <code>curl edwardops.com</code></span>
   </footer>
 
   <script src="/script.js" defer></script>
+  <script src="/bg.js" defer></script>
 </body>
 </html>

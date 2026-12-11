@@ -1,7 +1,24 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Eduard Blbulyan</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"></head>
-<body><main style="min-height:100vh;display:grid;place-items:center;text-align:center;font-family:var(--mono)">
-<div><p class="t-err">HTTP 404 — pod not found</p><h1 style="margin:.5rem 0">CrashLoopBackOff</h1>
-<p style="color:var(--muted);margin-bottom:1.5rem">$ kubectl get page → No resources found in default namespace.</p>
-<a class="btn primary" href="/">kubectl rollout undo → home</a></div></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Eduard Blbulyan</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <section class="sec" style="max-width:720px;margin:12vh auto 0">
+      <h1 class="cmd"><span class="g">$</span> kubectl get page</h1>
+      <div class="win">
+        <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><em>404</em><span>error</span></div>
+<pre class="code"><span class="c">Error from server (NotFound): page not found</span>
+<span class="k">status</span>: <span class="s">CrashLoopBackOff</span>
+<span class="k">hint</span>:   <span class="s">kubectl rollout undo → <a href="/">edwardops.com</a></span></pre>
+        <div class="win-actions"><a class="btn-chrome" href="/">Back to the homepage</a></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

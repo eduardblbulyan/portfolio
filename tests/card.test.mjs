@@ -43,3 +43,12 @@ test("www redirects to the apex domain, keeping path and query", async () => {
   assert.equal(res.status, 301);
   assert.equal(res.headers.get("location"), "https://edwardops.com/assets/x.pdf?a=1");
 });
+
+test("worker entry: curl gets the card, browsers get static assets", async () => {
+  const { default: worker } = await import("../src/worker.js");
+  const env = { ASSETS: { fetch: async () => new Response("<html>") } };
+  const cli = await worker.fetch(new Request("https://edwardops.com/", { headers: { "user-agent": "curl/8.5.0" } }), env);
+  assert.match(cli.headers.get("content-type"), /^text\/plain/);
+  const web = await worker.fetch(new Request("https://edwardops.com/", { headers: { "user-agent": "Mozilla/5.0" } }), env);
+  assert.equal(await web.text(), "<html>");
+});
