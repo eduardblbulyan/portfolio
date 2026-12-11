@@ -134,7 +134,6 @@ const COMMANDS = {
     if (args[0] !== "ps") return [`<span class="t-err">try 'docker ps -a'</span>`];
     const all = args.includes("-a");
     const rows = [
-      ["7f3a91c2e0b4", "icarus/cad-editor", "Up, building", "cad-viewer-editor"],
       ["e2b7d0a51c93", "cloudflare/workers", "Up, healthy", "edwardops.com"],
     ];
     if (all) {
