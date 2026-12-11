@@ -1,5 +1,3 @@
-// Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------------------------------------------------------------- terminal */
 const out = document.getElementById("term-out");
@@ -23,8 +21,8 @@ const LINKS = {
   icarus: "https://icarusteam.space",
 };
 const FILES = {
-  "about.md": "about", "services.tf": "services", "experience.yaml": "experience", "stack.yaml": "stack",
-  "contact.sh": "contact",
+  "about.md": "about", "services.tf": "services", "experience.yaml": "experience",
+  "stack.yaml": "stack", "contact.sh": "contact",
 };
 const DIRS = ["about", "services", "experience", "stack", "contact"];
 
@@ -41,15 +39,19 @@ function scrollTo(id) {
   if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
-const INFRA = "2025-11-01", BACKEND = "2024-02-01";
+const CAREER = "2021-09-01";   // first role in the CV (backend)
 const PODS = [
-  ["kubernetes", "containers", INFRA], ["helm", "containers", INFRA], ["argocd", "gitops", INFRA],
-  ["jenkins", "ci-cd", INFRA], ["github-actions", "ci-cd", INFRA], ["ansible", "config", INFRA],
-  ["puppet", "config", INFRA], ["vault", "security", INFRA], ["prometheus", "observability", INFRA],
-  ["grafana", "observability", INFRA], ["elk", "observability", INFRA], ["proxmox", "virt", INFRA],
-  ["vsphere", "virt", INFRA], ["aws", "cloud", INFRA], ["linux", "systems", BACKEND], ["nginx", "systems", INFRA],
-  ["python", "backend", BACKEND], ["django", "backend", BACKEND], ["fastapi", "backend", BACKEND],
-  ["postgresql", "data", BACKEND], ["redis", "data", BACKEND], ["rabbitmq", "data", BACKEND],
+  ["azure", "cloud"], ["aws", "cloud"], ["gcp", "cloud"], ["hetzner", "cloud"],
+  ["kubernetes", "platform"], ["rancher-rke2", "platform"], ["istio", "platform"], ["velero", "platform"],
+  ["terraform", "iac"], ["opentofu", "iac"], ["packer", "iac"], ["ansible", "iac"],
+  ["github-actions", "cicd"], ["gitlab-ci", "cicd"], ["azure-devops", "cicd"], ["argocd", "gitops"], ["flux", "gitops"],
+  ["vault-openbao", "devsecops"], ["kyverno", "devsecops"], ["falco", "devsecops"], ["trivy", "devsecops"],
+  ["cosign", "devsecops"], ["wazuh", "devsecops"], ["keycloak", "devsecops"],
+  ["lgtm-stack", "observability"], ["elk", "observability"], ["opentelemetry", "observability"], ["victoriametrics", "observability"],
+  ["cilium", "network"], ["envoy", "network"], ["coraza-waf", "network"], ["wireguard", "network"],
+  ["cloudnative-pg", "data"], ["patroni", "data"], ["ceph", "data"], ["minio", "data"], ["kafka", "data"],
+  ["dvc", "mlops"], ["cuda", "mlops"], ["rag", "mlops"], ["mcp", "mlops"],
+  ["python", "dev"], ["go", "dev"], ["bash", "dev"],
 ];
 
 const COMMANDS = {
@@ -82,13 +84,17 @@ const COMMANDS = {
     const info = [
       `${ok("eduard")}@${ok("edwardops.com")}`,
       dim("--------------------"),
-      `${k("Role")}: DevOps &amp; Cloud Engineer`,
-      `${k("Host")}: Synergy International Systems`,
-      `${k("Also")}: Co-Founder &amp; CTO, Icarus Tech`,
+      `${k("Role")}: Cloud Architect · DevOps Engineer`,
+      `${k("Host")}: Volo Global`,
+      `${k("Also")}: Co-Founder, Icarus Tech`,
       `${k("Location")}: Yerevan, Armenia (UTC+4)`,
-      `${k("Uptime")}: ${age(BACKEND)} in tech`,
-      `${k("Shell")}: bash, python`,
-      `${k("Stack")}: k8s, argocd, ansible, prometheus`,
+      `${k("Uptime")}: ${age(CAREER)} in tech`,
+      `${k("Clouds")}: azure, aws, gcp, hetzner, oci`,
+      `${k("Domains")}: cloud, platform, iac, cicd,`,
+      `         devsecops, observability, mlops`,
+      `${k("Shell")}: bash, python, go`,
+      `${k("Achievement")}: DevOps Architect @ KodeKloud`,
+      `${k("Hobby")}: 3000+ h in Factorio`,
       `${k("Languages")}: hy, ru, en`,
       `${k("Contact")}: eduardblbulyan@gmail.com`,
     ].join("\n");
@@ -97,25 +103,26 @@ const COMMANDS = {
     return [{ html: `<div class="neo"><pre>${esc(art)}</pre><div>${info}<div class="neo-swatch">${sw}</div></div></div>` }];
   },
 
-  whoami: () => ["eduard — DevOps &amp; Cloud Engineer, Yerevan", dim("run 'neofetch' for the long version")],
+  whoami: () => ["eduard — Cloud Architect &amp; DevOps Engineer, Yerevan", dim("run 'neofetch' for the long version")],
 
   kubectl: (args) => {
     const [verb, what] = args;
     if (verb !== "get") return [`<span class="t-err">error: try 'kubectl get pods' or 'kubectl get nodes'</span>`];
     if (/^(pods?|po)$/.test(what || "")) {
       return [
-        dim(`${pad("NAME", 26)}${pad("NAMESPACE", 15)}${pad("READY", 7)}${pad("STATUS", 10)}AGE`),
-        ...PODS.map(([n, ns, since]) => `${pad(`${n}-${hash(n)}`, 26)}${pad(ns, 15)}${pad("1/1", 7)}${ok(pad("Running", 10))}${age(since)}`),
+        dim(`${pad("NAMESPACE", 15)}${pad("NAME", 26)}${pad("READY", 7)}${pad("STATUS", 10)}RESTARTS`),
+        ...PODS.map(([n, ns]) => `${pad(ns, 15)}${pad(`${n}-${hash(n)}`, 26)}${pad("1/1", 7)}${ok(pad("Running", 10))}0`),
         "",
-        dim(`${PODS.length} pods · 0 restarts · namespace: skills`),
+        dim(`${PODS.length} pods across ${new Set(PODS.map((p) => p[1])).size} namespaces · full list: cd stack`),
       ];
     }
     if (/^(nodes?|no)$/.test(what || "")) {
       return [
-        dim(`${pad("NAME", 18)}${pad("STATUS", 28)}${pad("ROLES", 26)}AGE`),
-        `${pad("icarus-tech", 18)}${ok(pad("Ready", 28))}${pad("control-plane,cto", 26)}${age("2026-10-01")}`,
-        `${pad("synergy-intl", 18)}${ok(pad("Ready", 28))}${pad("worker,systems-engineer", 26)}${age(INFRA)}`,
-        `${pad("huddle-systems", 18)}${pad("Ready,SchedulingDisabled", 28)}${pad("backend-developer", 26)}drained 2025-07`,
+        dim(`${pad("NAME", 16)}${pad("STATUS", 26)}${pad("ROLES", 24)}AGE`),
+        `${pad("volo-global", 16)}${ok(pad("Ready", 26))}${pad("cloud-architect", 24)}${age("2026-09-01")}`,
+        `${pad("icarus-tech", 16)}${ok(pad("Ready", 26))}${pad("co-founder", 24)}${age("2026-05-01")}`,
+        `${pad("synergy-intl", 16)}${pad("Ready,SchedulingDisabled", 26)}${pad("systems-engineer-ii", 24)}drained 2026-09`,
+        `${pad("huddle-systems", 16)}${pad("Ready,SchedulingDisabled", 26)}${pad("backend-developer", 24)}drained 2023-07`,
         "",
         dim("details: cd experience"),
       ];
@@ -127,14 +134,16 @@ const COMMANDS = {
     if (args[0] !== "ps") return [`<span class="t-err">try 'docker ps -a'</span>`];
     const all = args.includes("-a");
     const rows = [
-      ["7f3a91c2e0b4", "icarus/cad-editor", "Up, since 2026-10", "cad-viewer-editor"],
-      ["c19e44d8a2f1", "synergy/product-rollouts", "Up, since 2025-11", "phm-indicata-ecase-auxilium"],
-      ["e2b7d0a51c93", "cloudflare/pages", "Up, healthy", "edwardops.com"],
+      ["7f3a91c2e0b4", "icarus/cad-editor", "Up, building", "cad-viewer-editor"],
+      ["e2b7d0a51c93", "cloudflare/workers", "Up, healthy", "edwardops.com"],
     ];
-    if (all) rows.push(["4d8f2b6e9a07", "huddle/api:fastapi", "Exited (0) 2025-07", "huddle-mobile-backend"]);
+    if (all) {
+      rows.push(["c19e44d8a2f1", "synergy/pfm-indicata-ecase", "Exited (0) 2026-09", "synergy-client-rollouts"]);
+      rows.push(["4d8f2b6e9a07", "huddle/api:fastapi", "Exited (0) 2023-07", "huddle-mobile-backend"]);
+    }
     return [
-      dim(`${pad("CONTAINER ID", 14)}${pad("IMAGE", 27)}${pad("STATUS", 21)}NAMES`),
-      ...rows.map(([id, img, st, name]) => `${pad(id, 14)}${pad(img, 27)}${(st.startsWith("Up") ? ok : (x) => x)(pad(st, 21))}${name}`),
+      dim(`${pad("CONTAINER ID", 14)}${pad("IMAGE", 28)}${pad("STATUS", 20)}NAMES`),
+      ...rows.map(([id, img, st, name]) => `${pad(id, 14)}${pad(img, 28)}${(st.startsWith("Up") ? ok : (x) => x)(pad(st, 20))}${name}`),
       ...(all ? [] : ["", dim("tip: docker ps -a shows exited containers too")]),
     ];
   },
@@ -144,12 +153,16 @@ const COMMANDS = {
     return [
       "Terraform will perform the following actions:",
       "",
-      `  ${ok("+")} service.infrastructure_setup   ${dim("servers, networks, Proxmox/vSphere, cloud")}`,
-      `  ${ok("+")} service.cicd_gitops            ${dim("Jenkins, GitHub Actions, ArgoCD")}`,
-      `  ${ok("+")} service.kubernetes             ${dim("clusters, Helm, containerising apps")}`,
-      `  ${ok("+")} service.monitoring_support     ${dim("Prometheus, Grafana, ELK, on-call")}`,
+      `  ${ok("+")} service.cloud_architecture     ${dim("Azure, AWS, GCP · HA, secure, migrations")}`,
+      `  ${ok("+")} service.platform_kubernetes    ${dim("AKS, EKS, RKE2 · mesh, autoscaling")}`,
+      `  ${ok("+")} service.iac_automation         ${dim("Terraform/OpenTofu, Packer, Ansible")}`,
+      `  ${ok("+")} service.cicd_gitops            ${dim("GitHub/GitLab CI, Azure DevOps, ArgoCD")}`,
+      `  ${ok("+")} service.devsecops              ${dim("Trivy, Cosign, Kyverno, Vault, Wazuh")}`,
+      `  ${ok("+")} service.observability_ops      ${dim("LGTM, ELK, OTel · runbooks, on-call")}`,
+      `  ${ok("+")} service.mlops_ai_infra         ${dim("CUDA, DVC, RAG, MCP")}`,
+      `  ${ok("+")} service.cost_optimisation      ${dim("right-sizing, reservations, autoscaling")}`,
       "",
-      `<b>Plan:</b> 4 to add, 0 to change, 0 to destroy.`,
+      `<b>Plan:</b> 8 to add, 0 to change, 0 to destroy.`,
       `apply → ${link(LINKS.telegram, "t.me/edblbulyan")} or ${link(LINKS.email, "email", false)}`,
     ];
   },
@@ -194,12 +207,16 @@ const COMMANDS = {
   history: () => hist.map((h, i) => `${dim(String(i + 1).padStart(4))}  ${esc(h)}`),
   sudo: () => [`<span class="t-err">eduard is not in the sudoers file. This incident will be reported.</span>`],
   exit: () => ["logout", dim("…just kidding, you're still here.")],
-  uptime: () => [`up ${age(BACKEND)}, load average: hiring · freelance · open-source`],
+  uptime: () => [`up ${age(CAREER)}, load average: cloud · platform · security`],
+  factorio: () => {
+    document.getElementById("factory")?.scrollIntoView({ behavior: "smooth" });
+    return ["3000+ hours. The factory must grow.", dim("(same instinct as infrastructure: automate it, then scale it)"), dim("→ check the bottom of this page")];
+  },
 };
 const ALIASES = { "?": "help", about: "whoami", "ll": "ls", "dir": "ls", "k": "kubectl", "cls": "clear" };
 const COMPLETIONS = [
   "help", "neofetch", "whoami", "kubectl get pods", "kubectl get nodes", "docker ps -a", "terraform plan",
-  "ls", "clear", "contact", "history", "pwd", "date", "uptime",
+  "ls", "clear", "contact", "history", "pwd", "date", "uptime", "factorio",
   ...DIRS.map((d) => `cd ${d}`), ...Object.keys(FILES).map((f) => `cat ${f}`),
   ...["cv", "telegram", "linkedin", "github", "email"].map((t) => `open ${t}`),
 ];

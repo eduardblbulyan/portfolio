@@ -54,7 +54,7 @@ svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
 .nav nav a:hover { color: var(--text); }
 
 #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-main, .foot { position: relative; z-index: 1; }
+main, .factory { position: relative; z-index: 1; }
 main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
 
 /* ---------- Hero ---------- */
@@ -165,6 +165,8 @@ h1 { margin-top: 18px; font-size: clamp(40px, 5.2vw, 66px); font-weight: 650; le
 .org a:hover { color: var(--text); border-color: var(--silver); }
 
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.facts a { border-bottom: 1px solid var(--line-2); }
+.facts a:hover { color: var(--text); border-color: var(--silver); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .stack-list { display: grid; gap: 14px; }
 
@@ -199,12 +201,6 @@ h1 { margin-top: 18px; font-size: clamp(40px, 5.2vw, 66px); font-weight: 650; le
 .contact-actions { display: grid; gap: 10px; justify-items: start; }
 .contact-actions .row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* footer */
-.foot {
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-  max-width: 1180px; margin: 64px auto 0; padding: 24px clamp(16px, 4vw, 32px) 36px;
-  border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--dim);
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
@@ -226,3 +222,37 @@ h1 { margin-top: 18px; font-size: clamp(40px, 5.2vw, 66px); font-weight: 650; le
   html { scroll-behavior: auto; }
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Easter egg: Factorio sticker ---------- */
+/* pinned to the bottom-right corner of the page, takes no space of its own */
+body { position: relative; }
+.factory { position: absolute; right: clamp(10px, 2vw, 28px); bottom: 18px; z-index: 2; }
+/* where the corner would cover the contact card, leave just enough room under it */
+main { padding-bottom: 72px; }
+@media (max-width: 1560px) { main { padding-bottom: 130px; } }
+.sticker {
+  display: grid; justify-items: center; gap: 2px; width: 112px; padding: 9px 8px 11px;
+  background: #eceae4; border-radius: 18px; color: #1b1c1f;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 10px 24px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .4);
+  transform: rotate(-7deg); transform-origin: 50% 90%;
+  animation: wave 4s ease-in-out infinite;
+  position: relative;
+}
+.sticker::after {   /* peeled corner */
+  content: ""; position: absolute; right: 0; bottom: 0; width: 13px; height: 13px;
+  border-radius: 0 0 18px 0;
+  background: linear-gradient(315deg, var(--bg) 48%, #c9c6bd 50%, #f4f2ec 70%);
+}
+.sticker img { width: 72px; height: auto; display: block; margin: 0 0 4px; }
+.sticker-label { white-space: nowrap; font: 600 7.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #5b4630; }
+.sticker:hover { animation-play-state: paused; transform: rotate(0deg) scale(1.06); transition: transform .2s; }
+.sticker:focus-visible { outline: 2px dashed var(--silver); outline-offset: 6px; }
+/* a short wave at the start of every 4s cycle, still the rest of the time */
+@keyframes wave {
+  0%, 22%, 100% { transform: rotate(-7deg); }
+  4%  { transform: rotate(3deg); }
+  9%  { transform: rotate(-13deg); }
+  14% { transform: rotate(0deg); }
+  18% { transform: rotate(-9deg); }
+}
+@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
